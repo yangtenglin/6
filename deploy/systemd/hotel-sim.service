@@ -1,0 +1,20 @@
+[Unit]
+Description=Hotel Simulation Platform
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/hotel-sim/backend
+Environment="DJANGO_SETTINGS_MODULE=hotel_sim.settings_prod"
+Environment="PATH=/var/www/hotel-sim/backend/venv/bin"
+ExecStart=/var/www/hotel-sim/backend/venv/bin/gunicorn hotel_sim.wsgi:application --bind 127.0.0.1:8000 --workers 3 --timeout 120
+Restart=on-failure
+RestartSec=10
+
+StandardOutput=journal+console
+StandardError=journal+console
+
+[Install]
+WantedBy=multi-user.target
